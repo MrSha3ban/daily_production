@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEMET GARMENT | Daily Production Report Studio</title>
+  
+  <!-- Google Fonts: Cairo for crisp Arabic & Inter for numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" />
+  
+  <!-- html2canvas for High-Res JPG Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --panel-bg: rgba(17, 24, 39, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --gold-primary: #c59b5f;
+      --gold-light: #e5c38b;
+      --navy-deep: #0f172a;
+      --navy-accent: #1e3a8a;
+      --emerald-accent: #059669;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(197, 155, 95, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(30, 58, 138, 0.18) 0px, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--gold-light);
+    }
+
+    .brand-badge {
+      background: rgba(197, 155, 95, 0.15);
+      border: 1px solid rgba(197, 155, 95, 0.4);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .whatsapp-config {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .whatsapp-config label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .whatsapp-config input {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      width: 175px;
+      direction: ltr;
+    }
+
+    .whatsapp-config input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 24px;
+      padding: 24px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    @media (max-width: 1150px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Editor Sidebar */
+    .editor-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      height: fit-content;
+    }
+
+    .section-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .form-row label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    .grid-3-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 0.85fr 30px;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .btn-small {
+      background: rgba(197, 155, 95, 0.15);
+      border: 1px solid rgba(197, 155, 95, 0.4);
+      color: var(--gold-light);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.2s;
+    }
+
+    .btn-small:hover {
+      background: rgba(197, 155, 95, 0.3);
+    }
+
+    .btn-danger-icon {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      border-radius: 6px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Preview Area */
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .card-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .card-actions {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-bg);
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .card-label {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-action {
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-jpg {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    /* =================================================================
+       EXPORTABLE PRODUCTION CARDS (DESIGNED FOR CRISP 2X JPG RENDERING)
+       ================================================================= */
+    .export-card {
+      width: 820px;
+      max-width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      position: relative;
+      border: 2px solid #e2e8f0;
+    }
+
+    .export-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .c1-header {
+      background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid #c59b5f;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-box {
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 84px;
+      min-width: 90px;
+    }
+
+    .logo-box img {
+      max-height: 68px;
+      max-width: 120px;
+      object-fit: contain;
+    }
+
+    .c1-title-block {
+      text-align: center;
+      flex: 1;
+      padding: 0 16px;
+    }
+
+    .c1-title-block h2 {
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(197, 155, 95, 0.18);
+      border: 1.5px solid #c59b5f;
+      color: #f8fafc;
+      padding: 4px 20px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .date-pill span.num {
+      font-family: 'Inter', sans-serif;
+      color: #fcd34d;
+      direction: ltr;
+    }
+
+    .c1-body {
+      padding: 28px 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lines-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .lines-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .line-box {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .line-box-top {
+      padding: 14px 16px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1.25rem;
+    }
+
+    .theme-blue .line-box-top { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+    .theme-amber .line-box-top { background: linear-gradient(135deg, #d97706, #b45309); }
+    .theme-purple .line-box-top { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+    .theme-teal .line-box-top { background: linear-gradient(135deg, #0f766e, #115e59); }
+    .theme-rose .line-box-top { background: linear-gradient(135deg, #be123c, #9f1239); }
+    .theme-slate .line-box-top { background: linear-gradient(135deg, #334155, #1e293b); }
+
+    .line-box-mid {
+      padding: 18px 16px;
+      text-align: center;
+      background: #ffffff;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .model-tag {
+      font-size: 0.8rem;
+      color: #64748b;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .model-name {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+    }
+
+    .line-box-bot {
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .theme-blue .line-box-bot { background: #eff6ff; color: #1e3a8a; }
+    .theme-amber .line-box-bot { background: #fffbeb; color: #92400e; }
+    .theme-purple .line-box-bot { background: #f5f3ff; color: #4c1d95; }
+    .theme-teal .line-box-bot { background: #f0fdfa; color: #115e59; }
+    .theme-rose .line-box-bot { background: #fff1f2; color: #9f1239; }
+    .theme-slate .line-box-bot { background: #f8fafc; color: #1e293b; }
+
+    .qty-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .qty-unit {
+      font-size: 0.95rem;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+
+    .grand-total-bar {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      border-radius: 16px;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(4, 120, 87, 0.25);
+      border: 2px solid #10b981;
+    }
+
+    .gt-label {
+      font-size: 1.65rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gt-value-box {
+      background: #ffffff;
+      color: #064e3b;
+      padding: 6px 28px;
+      border-radius: 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .gt-number {
+      font-family: 'Inter', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #b91c1c;
+    }
+
+    .gt-unit {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #064e3b;
+    }
+
+    .card-footer-note {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .c2-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid #c59b5f;
+      position: relative;
+      z-index: 1;
+    }
+
+    .c2-body {
+      padding: 26px 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .prod-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #1e3a8a;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .prod-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      padding: 14px 18px;
+      text-align: center;
+      border-left: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .prod-table th:last-child {
+      border-left: none;
+    }
+
+    .prod-table td {
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 900;
+      border-bottom: 1.5px solid #cbd5e1;
+      border-left: 1.5px solid #cbd5e1;
+    }
+
+    .prod-table td:last-child {
+      border-left: none;
+    }
+
+    .prod-table tr:nth-child(even) td {
+      background: #f1f5f9;
+    }
+
+    .prod-table tr:nth-child(odd) td {
+      background: #ffffff;
+    }
+
+    .prod-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .prod-table tr.stopped-row td {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .td-qty {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.7rem !important;
+      color: #0f172a;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--gold-primary);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & WhatsApp Number Config -->
+  <header class="topbar">
+    <div class="brand-title">
+      <span class="material-symbols-rounded" style="color: var(--gold-primary); font-size: 28px;">precision_manufacturing</span>
+      <h1>KEMET GARMENT | نظام تقارير الإنتاج اليومي</h1>
+      <span class="brand-badge">JPG & WhatsApp Studio</span>
+    </div>
+
+    <div class="whatsapp-config">
+      <label for="waPhone">
+        <span class="material-symbols-rounded" style="color: #10b981;">chat</span>
+        رقم الواتساب للإرسال (بكود الدولة):
+      </label>
+      <input type="text" id="waPhone" placeholder="2010XXXXXXXX" value="201000000000" />
+      <label for="logoPathInput" style="margin-right: 8px;">
+        <span class="material-symbols-rounded" style="color: var(--gold-primary);">image</span>
+        ملف اللوجو:
+      </label>
+      <input type="text" id="logoPathInput" value="logo.jpg" style="width: 110px;" onchange="updateLogoPath(this.value)" />
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Data Input Controls -->
+    <aside class="editor-panel">
+      
+      <!-- Card 1 Inputs -->
+      <div class="section-box">
+        <div class="section-header">
+          <span>بيانات الكارت الأول (بطاقات الخطوط)</span>
+          <button class="btn-small" onclick="addCard1Line()">
+            <span class="material-symbols-rounded" style="font-size: 16px;">add</span> إضافة خط
+          </button>
+        </div>
+        
+        <div class="form-row">
+          <label>التاريخ (الكارت الأول)</label>
+          <input type="text" id="c1DateInput" value="2/12/2026" oninput="renderCard1()" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr 0.85fr 30px; gap: 6px; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">
+          <span>الخط</span>
+          <span>الموديل</span>
+          <span>الكمية</span>
+          <span></span>
+        </div>
+        <div id="c1LinesEditor"></div>
+
+        <div class="form-row" style="margin-top: 8px;">
+          <label>ملاحظة أسفل الكارت</label>
+          <input type="text" id="c1FooterInput" value="بيان يوم بالإنتاج - 2/12/2026" oninput="renderCard1()" />
+        </div>
+      </div>
+
+      <!-- Card 2 Inputs -->
+      <div class="section-box">
+        <div class="section-header">
+          <span>بيانات الكارت الثاني (الجدول التفصيلي)</span>
+          <button class="btn-small" onclick="addCard2Row()">
+            <span class="material-symbols-rounded" style="font-size: 16px;">add</span> إضافة صف
+          </button>
+        </div>
+
+        <div class="form-row">
+          <label>التاريخ (الكارت الثاني)</label>
+          <input type="text" id="c2DateInput" value="1/12/2026" oninput="renderCard2()" />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr 0.85fr 30px; gap: 6px; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">
+          <span>الخط</span>
+          <span>الموديل</span>
+          <span>الكمية</span>
+          <span></span>
+        </div>
+        <div id="c2RowsEditor"></div>
+      </div>
+
+    </aside>
+
+    <!-- Right Area: Live Card Previews & Export Actions -->
+    <section class="preview-area">
+
+      <!-- CARD 1 WRAPPER -->
+      <div class="card-wrapper">
+        <div class="card-actions">
+          <div class="card-label">
+            <span class="material-symbols-rounded" style="color: #60a5fa;">style</span>
+            الكارت الأول: ملخص الخطوط
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action btn-jpg" onclick="exportCard('card1Capture', 'KEMET_Production_Cards')">
+              <span class="material-symbols-rounded">download</span> تحميل JPG
+            </button>
+            <button class="btn-action btn-wa" onclick="sendCardWhatsApp('card1Capture', 'KEMET_Production_Cards', 1)">
+              <span class="material-symbols-rounded">send</span> إرسال واتساب
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 1 DESIGN -->
+        <div id="card1Capture" class="export-card">
+          <div class="c1-header">
+            <div class="logo-box">
+              <img class="company-logo" src="logo.jpg" alt="KEMET GARMENT" onerror="handleLogoFallback(this)" />
+            </div>
+            <div class="c1-title-block">
+              <h2>تقرير الإنتاج اليومي</h2>
+              <div class="date-pill">
+                <span>بتاريخ :</span>
+                <span class="num" id="c1DateDisplay">2/12/2026</span>
+              </div>
+            </div>
+            <div style="width: 90px; text-align: left; color: #c59b5f; opacity: 0.85;">
+              <span class="material-symbols-rounded" style="font-size: 48px;">factory</span>
+            </div>
+          </div>
+
+          <div class="c1-body">
+            <div class="lines-grid" id="c1GridDisplay">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="grand-total-bar">
+              <div class="gt-label">
+                <span class="material-symbols-rounded" style="font-size: 32px;">analytics</span>
+                الإجمالي الكلي
+              </div>
+              <div class="gt-value-box">
+                <span class="gt-number" id="c1TotalDisplay">0</span>
+                <span class="gt-unit">قطعة</span>
+              </div>
+            </div>
+
+            <div class="card-footer-note" id="c1FooterDisplay">
+              بيان يوم بالإنتاج - 2/12/2026
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 WRAPPER -->
+      <div class="card-wrapper">
+        <div class="card-actions">
+          <div class="card-label">
+            <span class="material-symbols-rounded" style="color: #34d399;">table_chart</span>
+            الكارت الثاني: الجدول التفصيلي
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action btn-jpg" onclick="exportCard('card2Capture', 'KEMET_Production_Table')">
+              <span class="material-symbols-rounded">download</span> تحميل JPG
+            </button>
+            <button class="btn-action btn-wa" onclick="sendCardWhatsApp('card2Capture', 'KEMET_Production_Table', 2)">
+              <span class="material-symbols-rounded">send</span> إرسال واتساب
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 2 DESIGN -->
+        <div id="card2Capture" class="export-card">
+          <div class="c2-header">
+            <div class="logo-box">
+              <img class="company-logo" src="logo.jpg" alt="KEMET GARMENT" onerror="handleLogoFallback(this)" />
+            </div>
+            <div class="c1-title-block">
+              <h2>تقرير الإنتاج اليومي</h2>
+              <div class="date-pill">
+                <span>بتاريخ :</span>
+                <span class="num" id="c2DateDisplay">1/12/2026</span>
+              </div>
+            </div>
+            <div style="width: 90px; text-align: left; color: #fcd34d;">
+              <span class="material-symbols-rounded" style="font-size: 48px;">event_note</span>
+            </div>
+          </div>
+
+          <div class="c2-body">
+            <table class="prod-table">
+              <thead>
+                <tr>
+                  <th style="width: 28%;">الخط</th>
+                  <th style="width: 42%;">الموديل</th>
+                  <th style="width: 30%;">كمية الإنتاج</th>
+                </tr>
+              </thead>
+              <tbody id="c2TableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+
+            <div class="grand-total-bar">
+              <div class="gt-label">
+                <span class="material-symbols-rounded" style="font-size: 32px;">check_circle</span>
+                الإجمالي الكلي
+              </div>
+              <div class="gt-value-box">
+                <span class="gt-number" id="c2TotalDisplay">0</span>
+                <span class="gt-unit">قطعة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const linePresets = [
+      { theme: "theme-blue", icon: "two_wheeler" },
+      { theme: "theme-amber", icon: "settings" },
+      { theme: "theme-purple", icon: "factory" },
+      { theme: "theme-teal", icon: "precision_manufacturing" },
+      { theme: "theme-rose", icon: "checkroom" },
+      { theme: "theme-slate", icon: "inventory_2" }
+    ];
+
+    const defaultState = {
+      phone: "201000000000",
+      logoPath: "logo.jpg",
+      c1Date: "2/12/2026",
+      c1Footer: "بيان يوم بالإنتاج - 2/12/2026",
+      c1Lines: [
+        { line: "خط 1", model: "Rikes", qty: 1150, theme: "theme-blue", icon: "two_wheeler" },
+        { line: "خط 2", model: "Polo", qty: 840, theme: "theme-amber", icon: "settings" },
+        { line: "خط 3", model: "R CMDJ", qty: 960, theme: "theme-purple", icon: "factory" }
+      ],
+      c2Date: "1/12/2026",
+      c2Rows: [
+        { line: "خط 1", model: "PEKIZ", qty: 1200 },
+        { line: "خط 2", model: "POLO", qty: 625 },
+        { line: "خط 3", model: "CT110 PAM", qty: 420 },
+        { line: "إنتاج متوقف", model: "أورليه ديل وكم", qty: 755 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem("kemet_prod_state_v3")) || defaultState;
+
+    function saveState() {
+      state.phone = document.getElementById("waPhone").value.trim();
+      state.logoPath = document.getElementById("logoPathInput").value.trim();
+      localStorage.setItem("kemet_prod_state_v3", JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3800);
+    }
+
+    function handleLogoFallback(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "true";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120">
+          <rect width="180" height="120" rx="12" fill="#ffffff"/>
+          <text x="90" y="58" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="#c59b5f" text-anchor="middle">KG</text>
+          <line x1="35" y1="68" x2="145" y2="68" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+          <text x="90" y="90" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle" letter-spacing="2">KEMET</text>
+          <text x="90" y="108" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle" letter-spacing="3">GARMENT</text>
+        </svg>`;
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function updateLogoPath(path) {
+      document.querySelectorAll(".company-logo").forEach(img => {
+        delete img.dataset.fallbackApplied;
+        img.src = path || "logo.jpg";
+      });
+      saveState();
+    }
+
+    // Card 1 Dynamic Lines Management
+    function buildCard1Editor() {
+      const container = document.getElementById("c1LinesEditor");
+      container.innerHTML = "";
+      state.c1Lines.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "grid-3-inputs";
+        row.innerHTML = `
+          <input type="text" value="${item.line}" placeholder="الخط" oninput="updateC1Line(${idx}, 'line', this.value)" />
+          <input type="text" value="${item.model}" placeholder="الموديل" oninput="updateC1Line(${idx}, 'model', this.value)" />
+          <input type="number" value="${item.qty}" placeholder="الكمية" oninput="updateC1Line(${idx}, 'qty', this.value)" />
+          <button class="btn-danger-icon" title="حذف الخط" onclick="removeC1Line(${idx})">
+            <span class="material-symbols-rounded" style="font-size: 16px;">close</span>
+          </button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function addCard1Line() {
+      const preset = linePresets[state.c1Lines.length % linePresets.length];
+      state.c1Lines.push({
+        line: `خط ${state.c1Lines.length + 1}`,
+        model: "NEW MODEL",
+        qty: 0,
+        theme: preset.theme,
+        icon: preset.icon
+      });
+      buildCard1Editor();
+      renderCard1();
+    }
+
+    function removeC1Line(idx) {
+      if (state.c1Lines.length <= 1) return;
+      state.c1Lines.splice(idx, 1);
+      buildCard1Editor();
+      renderCard1();
+    }
+
+    function updateC1Line(idx, field, val) {
+      state.c1Lines[idx][field] = field === 'qty' ? (parseFloat(val) || 0) : val;
+      renderCard1();
+    }
+
+    function renderCard1() {
+      state.c1Date = document.getElementById("c1DateInput").value;
+      state.c1Footer = document.getElementById("c1FooterInput").value;
+
+      document.getElementById("c1DateDisplay").textContent = state.c1Date;
+      document.getElementById("c1FooterDisplay").textContent = state.c1Footer;
+
+      const grid = document.getElementById("c1GridDisplay");
+      grid.innerHTML = "";
+
+      let total = 0;
+      state.c1Lines.forEach(item => {
+        const qtyNum = Number(item.qty) || 0;
+        total += qtyNum;
+        const box = document.createElement("div");
+        box.className = `line-box ${item.theme || 'theme-blue'}`;
+        box.innerHTML = `
+          <div class="line-box-top">
+            <span>${item.line}</span>
+            <span class="material-symbols-rounded">${item.icon || 'factory'}</span>
+          </div>
+          <div class="line-box-mid">
+            <span class="model-tag">الموديل</span>
+            <div class="model-name">${item.model || "-"}</div>
+          </div>
+          <div class="line-box-bot">
+            <span class="qty-value">${qtyNum.toLocaleString('en-US')}</span>
+            <span class="qty-unit">قطعة</span>
+          </div>
+        `;
+        grid.appendChild(box);
+      });
+
+      document.getElementById("c1TotalDisplay").textContent = total.toLocaleString('en-US');
+      saveState();
+    }
+
+    // Card 2 Dynamic Rows Management
+    function buildCard2Editor() {
+      const container = document.getElementById("c2RowsEditor");
+      container.innerHTML = "";
+      state.c2Rows.forEach((row, idx) => {
+        const div = document.createElement("div");
+        div.style.cssText = "display: grid; grid-template-columns: 1fr 1.2fr 0.85fr 30px; gap: 6px; margin-bottom: 8px; align-items: center;";
+        div.innerHTML = `
+          <input type="text" value="${row.line}" oninput="updateC2Row(${idx}, 'line', this.value)" />
+          <input type="text" value="${row.model}" oninput="updateC2Row(${idx}, 'model', this.value)" />
+          <input type="number" value="${row.qty}" oninput="updateC2Row(${idx}, 'qty', this.value)" />
+          <button class="btn-danger-icon" title="حذف" onclick="removeC2Row(${idx})">
+            <span class="material-symbols-rounded" style="font-size: 16px;">close</span>
+          </button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function updateC2Row(idx, field, val) {
+      state.c2Rows[idx][field] = field === 'qty' ? (parseFloat(val) || 0) : val;
+      renderCard2();
+    }
+
+    function addCard2Row() {
+      state.c2Rows.push({ line: `خط ${state.c2Rows.length + 1}`, model: "NEW MODEL", qty: 0 });
+      buildCard2Editor();
+      renderCard2();
+    }
+
+    function removeC2Row(idx) {
+      if (state.c2Rows.length <= 1) return;
+      state.c2Rows.splice(idx, 1);
+      buildCard2Editor();
+      renderCard2();
+    }
+
+    function renderCard2() {
+      state.c2Date = document.getElementById("c2DateInput").value;
+      document.getElementById("c2DateDisplay").textContent = state.c2Date;
+
+      const tbody = document.getElementById("c2TableBody");
+      tbody.innerHTML = "";
+
+      let total = 0;
+      state.c2Rows.forEach(row => {
+        const qtyNum = Number(row.qty) || 0;
+        total += qtyNum;
+        const isStopped = row.line.includes("متوقف");
+        const tr = document.createElement("tr");
+        if (isStopped) tr.className = "stopped-row";
+        tr.innerHTML = `
+          <td>${row.line}</td>
+          <td style="font-family: 'Inter', 'Cairo', sans-serif;">${row.model}</td>
+          <td class="td-qty">${qtyNum.toLocaleString('en-US')}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("c2TotalDisplay").textContent = total.toLocaleString('en-US');
+      saveState();
+    }
+
+    async function captureCardAsBlob(elementId) {
+      const el = document.getElementById(elementId);
+      const canvas = await html2canvas(el, {
+        scale: 2.5,
+        useCORS: true,
+        backgroundColor: "#ffffff"
+      });
+      return new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.95));
+    }
+
+    async function exportCard(elementId, filePrefix) {
+      showToast("جاري تجهيز الصورة بجودة عالية...");
+      const blob = await captureCardAsBlob(elementId);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${filePrefix}_${Date.now()}.jpg`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تحميل صورة التقرير (JPG) بنجاح!");
+    }
+
+    async function sendCardWhatsApp(elementId, filePrefix, cardNum) {
+      saveState();
+      const rawPhone = document.getElementById("waPhone").value.replace(/\D/g, "");
+      if (!rawPhone) {
+        alert("يرجى إدخال رقم الواتساب أولاً في الأعلى.");
+        return;
+      }
+
+      showToast("جاري تجهيز الكارت للإرسال عبر واتساب...");
+      const blob = await captureCardAsBlob(elementId);
+      const fileName = `${filePrefix}.jpg`;
+      const file = new File([blob], fileName, { type: "image/jpeg" });
+
+      const dateStr = cardNum === 1 ? state.c1Date : state.c2Date;
+      const totalStr = cardNum === 1 
+        ? document.getElementById("c1TotalDisplay").textContent 
+        : document.getElementById("c2TotalDisplay").textContent;
+      const caption = `تقرير الإنتاج اليومي - KEMET GARMENT\nالتاريخ: ${dateStr}\nالإجمالي الكلي: ${totalStr} قطعة`;
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "تقرير الإنتاج اليومي",
+            text: caption
+          });
+          return;
+        } catch (err) {
+          console.log("Share cancelled or fallback to desktop flow");
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      const waUrl = `https://wa.me/${rawPhone}?text=${encodeURIComponent(caption)}`;
+      window.open(waUrl, "_blank");
+      showToast("تم حفظ الصورة وفتح محادثة الواتساب — اسحب الصورة وأرسلها!");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("waPhone").value = state.phone;
+      document.getElementById("logoPathInput").value = state.logoPath;
+      document.getElementById("c1DateInput").value = state.c1Date;
+      document.getElementById("c1FooterInput").value = state.c1Footer;
+      document.getElementById("c2DateInput").value = state.c2Date;
+
+      updateLogoPath(state.logoPath);
+      buildCard1Editor();
+      renderCard1();
+      buildCard2Editor();
+      renderCard2();
+    });
+  </script>
+</body>
+</html>
